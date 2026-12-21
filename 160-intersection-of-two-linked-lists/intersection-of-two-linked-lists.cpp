@@ -1,18 +1,23 @@
 class Solution {
 public:
     ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {
-        unordered_set<ListNode*> addresses;
+        ListNode* pA = headA;
+        ListNode* pB = headB;
 
-        for (ListNode* current = headA; current != nullptr; current = current->next) {
-            addresses.insert(current);
-        }
+        while (pA != pB) {
+            if (pA == nullptr) {
+                pA = headB;
+            } else {
+                pA = pA->next;
+            }
 
-        for (ListNode* current = headB; current != nullptr; current = current->next) {
-            if (addresses.find(current) != addresses.end()) {
-                return current;
+            if (pB == nullptr) {
+                pB = headA;
+            } else {
+                pB = pB->next;
             }
         }
 
-        return nullptr;
+        return pA;  // Shared node, or nullptr if there is no intersection
     }
 };
